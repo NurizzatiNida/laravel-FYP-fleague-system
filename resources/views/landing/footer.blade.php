@@ -6,7 +6,7 @@
         <div class="landing-light-separator"></div> <!-- Changed class -->
         <!--end::Separator-->
         <!--begin::Container-->
-        <div class="container">
+        <div class="container-fluid">
             <!--begin::Wrapper-->
             <div class="d-flex flex-column flex-md-row flex-stack py-7 py-lg-10">
                 <!--begin::Copyright-->

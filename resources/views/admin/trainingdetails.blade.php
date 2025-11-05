@@ -47,7 +47,7 @@
                                             <img src="{{ $image }}" alt="Training Image" style="max-width: 100px; max-height: 100px;" class="rounded border">
                                         </a>
                                     @endforeach
-                                </div>
+                                </div> 
                             @else
                                 <p><strong>Images:</strong> No images uploaded.</p>
                             @endif

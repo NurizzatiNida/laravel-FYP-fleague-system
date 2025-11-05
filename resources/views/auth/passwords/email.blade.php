@@ -118,8 +118,7 @@
             })
             .then(response => {
                 if (response.ok) {
-                    alert('Password reset link sent! Opening Mailpit...');
-                    window.open('http://127.0.0.1:8025', '_blank');
+                    alert('Password reset link sent! Please check your email.');
                 } else {
                     alert('Failed to send password reset link.');
                 }

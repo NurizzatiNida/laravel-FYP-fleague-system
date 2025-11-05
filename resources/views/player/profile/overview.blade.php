@@ -161,18 +161,18 @@
                                     href="{{ route('playerprofile') }}">Overview</a>
                             </li>
                             <!--end::Nav item-->
-                            <!--begin::Nav item-->
+                            <!--begin::Nav item
                             <li class="nav-item mt-2">
                                 <a class="nav-link text-active-primary ms-0 me-10 py-5"
                                     href="{{ route('docsetting') }}">Settings</a>
                             </li>
-                            <!--end::Nav item-->
-                            <!--begin::Nav item-->
+                            end::Nav item-->
+                            <!--begin::Nav item
                             <li class="nav-item mt-2">
                                 <a class="nav-link text-active-primary ms-0 me-10 py-5"
                                     href="{{ route('docpass') }}">Security</a>
                             </li>
-                            <!--end::Nav item-->
+                            end::Nav item-->
                         </ul>
                         <!--begin::Navs-->
                     </div>
@@ -187,10 +187,10 @@
                             <h3 class="fw-bolder m-0">Profile Details</h3>
                         </div>
                         <!--end::Card title-->
-                        <!--begin::Action-->
+                        <!--begin::Action
                         <a href="{{ route('docsetting') }}" class="btn btn-primary align-self-center">Edit
                             Profile</a>
-                        <!--end::Action-->
+                        end::Action-->
                     </div>
                     <!--begin::Card header-->
                     <!--begin::Card body-->

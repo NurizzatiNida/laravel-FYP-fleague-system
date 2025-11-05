@@ -3,6 +3,11 @@
     data-kt-drawer-activate="{default: true, lg: false}" data-kt-drawer-overlay="true"
     data-kt-drawer-width="{default:'200px', '300px': '250px'}" data-kt-drawer-direction="start"
     data-kt-drawer-toggle="#kt_aside_mobile_toggle">
+
+     
+    <!-- Mobile Sidebar Toggle Button -->
+    <button id="sidebar-toggle" class="btn btn-primary d-lg-none">☰ Menu</button>
+
     <!--begin::Brand-->
     <div class="aside-logo flex-column-auto" id="kt_aside_logo">
         <!--begin::Logo-->
@@ -315,17 +320,10 @@
                                 </a>
                             </div>
                         </div>
-                        <div class="menu-sub menu-sub-accordion menu-active-bg">
-                            <div class="menu-item">
-                                <a class="menu-link {{ Route::is('docsetting') ? 'active' : '' }}"
-                                    href="{{ route('docsetting') }}">
-                                    <span class="menu-bullet">
-                                        <span class="bullet bullet-dot"></span>
-                                    </span>
-                                    <span class="menu-title">Setting</span>
-                                </a>
-                            </div>
-                        </div>
+
+
+                        
+
                     @elseif (Auth::user()->role == 'admin')
                         <div class="menu-sub menu-sub-accordion menu-active-bg">
                             <div class="menu-item">
@@ -488,3 +486,36 @@
     <!--end::Footer-->
 </div>
 <!--end::Aside-->
+
+<!-- JavaScript to Keep Sidebar Visible -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    var sidebar = document.getElementById("kt_aside");
+    sidebar.style.display = "block"; // Ensure sidebar is always visible
+});
+</script>
+
+<!-- CSS to Keep Sidebar Always Visible -->
+<style>
+@media (max-width: 768px) {
+    #kt_aside {
+        width: 250px !important;  /* Adjust width */
+        position: fixed !important;
+        left: 0 !important;
+        z-index: 1000;
+        transition: left 0.3s ease-in-out; /* Smooth open/close */
+    }
+    .content-wrapper {
+        margin-left: 250px !important; /* Adjust based on sidebar width */
+        transition: margin-left 0.3s ease-in-out;
+    }
+    /* Sidebar hidden when toggled */
+    #kt_aside.hidden {
+        left: -250px !important;
+    }
+    .content-wrapper.hidden {
+        margin-left: 0 !important;
+    }
+}
+
+</style>

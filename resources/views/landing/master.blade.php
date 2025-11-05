@@ -64,7 +64,7 @@
     <!-- Begin::Container -->
             <div class="mt-20 mb-n20 position-relative z-index-2">
             <!-- Begin::Container -->
-            <div class="container">
+            <div class="container-fluid">
                 <!-- Begin::Highlight -->
                 <div class="d-flex flex-stack flex-wrap flex-md-nowrap card-rounded shadow p-10 p-lg-14 mb-n5 mb-lg-n13"
                     style="background: linear-gradient(90deg, #20AA3E 0%, #03A588 100%);">

@@ -329,7 +329,7 @@ public function searchTrainingReportList(Request $request)
             })
             ->where('players.group_id', $training->group_id)
             ->select(
-                'players.id as player_id',
+                'players.id as player_id', 
                 'players.user_id',
                 'users.name',
                 'players.group_id',
@@ -538,7 +538,9 @@ public function matchReport()
     }
 
      // Decode the images field
-     $images = !empty($match->image) ? json_decode($match->image) : [];
+     $match->images = $match->image ? array_map(function ($img) {
+        return asset('storage/' . str_replace('\\', '/', $img)); // Convert path to URL format
+    }, json_decode($match->image, true)) : [];
 
     // Fetch players in the group associated with the match
     $players = DB::table('players')
@@ -640,8 +642,10 @@ public function generateMatchReport($id)
         $imagesDisplay = '';
         if (!empty($images)) {
             foreach ($images as $image) {
-                $imagePath = asset('storage/match_images/' . $image);
-                $imagesDisplay .= "<img src=\"{$imagePath}\" alt=\"Match Image\" style=\"max-width: 100px; margin-right: 10px;\">";
+                $imagePath = url('storage/' . ltrim(str_replace('\\', '/', $image), '/'));
+                $imagesDisplay .= "<a href=\"{$imagePath}\" target=\"_blank\">
+                                    <img src=\"{$imagePath}\" alt=\"Match Image\" style=\"max-width: 100px; margin-right: 10px;\">
+                                   </a>";
             }
         } else {
             $imagesDisplay = '<p>No images available.</p>';

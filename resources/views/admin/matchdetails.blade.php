@@ -44,12 +44,16 @@
                     <tr>
                         <th>Images:</th>
                         <td>
-                            @if(!empty($images))
-                                @foreach($images as $image)
-                                    <img src="{{ asset('storage/' . $image) }}" alt="Match Image" style="max-width: 100px; max-height: 100px; margin-right: 5px;">
-                                @endforeach
+                            @if (!empty($match->images))
+                                <div class="d-flex flex-wrap">
+                                    @foreach($match->images as $image)
+                                        <a href="{{ $image }}" target="_blank" class="m-2">
+                                            <img src="{{ $image }}" alt="Match Image" style="max-width: 100px; max-height: 100px;" class="rounded border">
+                                        </a>
+                                    @endforeach
+                                </div> 
                             @else
-                                <span>No Images</span>
+                                <p><strong>Images:</strong> No images uploaded.</p>
                             @endif
                         </td>
                     </tr>
